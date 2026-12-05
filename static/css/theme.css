@@ -33,3 +33,93 @@ html.light-theme .ai-msg-user .ai-bubble{background:linear-gradient(135deg,rgba(
 html.light-theme .cta-box{background:linear-gradient(135deg,#fff 0%,#f4fcff 100%);box-shadow:0 24px 70px rgba(20,104,145,.10)}html.light-theme .lead-form{background:#fff}
 @media(max-width:850px){.cta-box{grid-template-columns:1fr;padding:30px;gap:28px}.lead-form{grid-template-columns:1fr}.lead-form input,.lead-form select,.lead-form button{grid-column:1}}
 @media(max-width:520px){.cta-box{padding:22px;border-radius:18px}.lead-form{padding:14px}}
+
+/* BYTE — Aurora */
+:root {
+  --bg: #080d1c;
+  --bg-elevated: #101a31;
+  --bg-card: #15213b;
+  --text-muted: #b0bfd9;
+  --text-faint: #93a6c6;
+  --sky: 43 111 255;
+  --sea: 14 218 212;
+  --iris: 137 78 255;
+  --grid-line: rgb(161 204 255 / .09);
+  --glass: rgb(13 24 50 / .78);
+  --rim: rgb(153 203 255 / .22);
+}
+html.light-theme {
+  --sky: 114 174 255;
+  --sea: 89 225 218;
+  --iris: 184 146 255;
+  --grid-line: rgb(38 98 173 / .09);
+  --glass: rgb(255 255 255 / .78);
+  --rim: rgb(70 129 198 / .24);
+}
+body:has(.site-header), body.app-body:not(.contest-page) {
+  background-image:
+    radial-gradient(ellipse at 12% 34%, rgb(var(--sky) / .11), transparent 54%),
+    radial-gradient(ellipse at 95% 67%, rgb(var(--iris) / .105), transparent 55%);
+}
+html.light-theme body:has(.site-header) > section { background-color: transparent; }
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.hero::before, .hero::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+.hero::before {
+  inset: -10%;
+  background:
+    radial-gradient(ellipse 28% 42% at 83% 28%, rgb(var(--sea) / .32), transparent),
+    radial-gradient(ellipse 42% 48% at 65% 40%, rgb(var(--sky) / .5), transparent),
+    radial-gradient(ellipse 33% 35% at 75% 69%, rgb(var(--iris) / .46), transparent),
+    radial-gradient(ellipse 28% 39% at 12% 15%, rgb(var(--iris) / .17), transparent);
+}
+.hero::after {
+  inset: 0;
+  background:
+    radial-gradient(240px circle at var(--mx, -300px) var(--my, -300px), rgb(var(--sea) / .17), transparent),
+    linear-gradient(var(--grid-line) 1px, transparent 1px) center / 52px 52px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) center / 52px 52px;
+  mask-image: linear-gradient(to bottom, #0009, #000 40%, transparent 98%);
+}
+@media (min-width: 851px) and (prefers-reduced-motion: no-preference) {
+  .hero::before { animation: aurora-drift 17s ease-in-out infinite alternate; }
+}
+@keyframes aurora-drift {
+  from { transform: translate(-3%, 2%); }
+  to { transform: translate(4%, -3%) scale(1.06); }
+}
+html body .hero .code-panel, html body .format-grid .format-card {
+  background: var(--glass);
+  border-color: var(--rim);
+  backdrop-filter: blur(16px);
+}
+html body .hero .code-panel {
+  box-shadow: 0 28px 65px -24px rgb(4 13 52 / .46), inset 0 1px rgb(255 255 255 / .09);
+}
+.hero .code-panel-bar { background: rgb(var(--sky) / .08); }
+html body .tracks-grid .track-card { background: var(--glass); }
+.tracks-grid { background: rgb(var(--sky) / .09); }
+html body :is(.track-card,.format-card,.code-panel,.topic-card):is(:hover,:focus-within) {
+  border-color: rgb(var(--sky) / .65);
+  box-shadow: inset 0 0 0 1px rgb(var(--sky) / .45), 0 14px 42px rgb(var(--sky) / .14);
+}
+.analytics-page {
+  background: radial-gradient(ellipse at 78% 0%, rgb(var(--sea) / .12), transparent 55%);
+}
+html:not(.light-theme) .contest-page {
+  --bg: #0d1422;
+  --bg-card: #162032;
+  --code-bg: #0a101c;
+}
+@media (max-width: 850px) {
+  .hero::before { opacity: .66; }
+  .hero::after { background-size: auto, 36px 36px, 36px 36px; }
+}
