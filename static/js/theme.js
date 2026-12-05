@@ -23,3 +23,27 @@
     });
   });
 })();
+
+// Keep the spotlight local to the landing page.
+document.addEventListener('DOMContentLoaded', () => {
+  const hero = document.querySelector('.hero');
+  if (!hero) return;
+  const motion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  let frame;
+  function clear() {
+    cancelAnimationFrame(frame);
+    hero.style.removeProperty('--mx');
+    hero.style.removeProperty('--my');
+  }
+  hero.addEventListener('pointermove', ({ clientX, clientY }) => {
+    if (!motion.matches) return;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const { left, top } = hero.getBoundingClientRect();
+      hero.style.setProperty('--mx', clientX - left + 'px');
+      hero.style.setProperty('--my', clientY - top + 'px');
+    });
+  });
+  hero.addEventListener('pointerleave', clear);
+  motion.addEventListener('change', clear);
+});
